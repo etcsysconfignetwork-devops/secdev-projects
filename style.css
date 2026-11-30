@@ -1,0 +1,887 @@
+
+/* =========================================================
+   XSPORTS - ESTILOS PRINCIPALES
+   NEGRO / ROJO / BLANCO
+========================================================= */
+
+:root {
+    color-scheme: dark;
+
+    --color-black: #000000;
+    --color-background: #080808;
+    --color-panel: #101010;
+    --color-panel-light: #171717;
+    --color-red: #ff0000;
+    --color-red-dark: #c90000;
+    --color-white: #ffffff;
+    --color-gray: #999999;
+    --color-border: #292929;
+
+    --radius-small: 8px;
+    --radius-medium: 12px;
+    --radius-large: 18px;
+
+    --shadow-red:
+        0 0 20px rgba(255, 0, 0, 0.22);
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+    background: var(--color-black);
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background: var(--color-black);
+    color: var(--color-white);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+.event-card:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
+}
+
+[hidden],
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================================
+   PANTALLAS
+========================================================= */
+
+.screen {
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+.login-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+
+    padding:
+        max(20px, env(safe-area-inset-top))
+        max(20px, env(safe-area-inset-right))
+        max(20px, env(safe-area-inset-bottom))
+        max(20px, env(safe-area-inset-left));
+
+    background:
+        radial-gradient(
+            circle at center,
+            #260000 0%,
+            #080000 35%,
+            #000000 75%
+        );
+}
+
+.login-box {
+    position: relative;
+
+    width: min(420px, 100%);
+
+    padding: 38px 30px;
+
+    overflow: hidden;
+
+    border: 1px solid #330000;
+    border-radius: var(--radius-large);
+
+    background: rgba(10, 10, 10, 0.97);
+
+    box-shadow:
+        0 0 20px rgba(255, 0, 0, 0.25),
+        0 0 60px rgba(255, 0, 0, 0.08);
+}
+
+.login-box::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: var(--color-red);
+
+    box-shadow:
+        0 0 15px var(--color-red);
+
+    content: "";
+}
+
+
+/* Logo */
+
+.logo-container {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.logo-x {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 10px;
+
+    border-radius: var(--radius-large);
+
+    background: var(--color-red);
+    color: var(--color-white);
+
+    font-size: 42px;
+    font-weight: 900;
+
+    box-shadow:
+        0 0 25px rgba(255, 0, 0, 0.55);
+}
+
+.logo-container h1 {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo-container p {
+    margin-top: 5px;
+
+    color: var(--color-gray);
+
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+
+/* Inputs */
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #dddddd;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.input-group input {
+    display: block;
+
+    width: 100%;
+    height: 52px;
+
+    padding: 0 16px;
+
+    border: 1px solid #333333;
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #080808;
+    color: var(--color-white);
+
+    font-size: 15px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.input-group input::placeholder {
+    color: #777777;
+}
+
+.input-group input:focus {
+    border-color: var(--color-red);
+
+    box-shadow:
+        0 0 12px rgba(255, 0, 0, 0.22);
+}
+
+
+/* Botón de acceso */
+
+.main-button {
+    width: 100%;
+    min-height: 52px;
+
+    margin-top: 8px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--color-red);
+    color: var(--color-white);
+
+    font-size: 15px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.main-button:hover {
+    background: var(--color-red-dark);
+
+    box-shadow: var(--shadow-red);
+
+    transform: translateY(-1px);
+}
+
+.main-button:active {
+    transform: scale(0.98);
+}
+
+.main-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+
+/* Mensaje de error */
+
+.login-error {
+    min-height: 20px;
+
+    margin-top: 15px;
+
+    color: #ff5555;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   BARRA SUPERIOR
+========================================================= */
+
+.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 65px;
+
+    padding:
+        10px
+        max(18px, env(safe-area-inset-right))
+        10px
+        max(18px, env(safe-area-inset-left));
+
+    border-bottom: 1px solid #260000;
+
+    background: rgba(0, 0, 0, 0.96);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+
+/* Marca */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    color: var(--color-white);
+
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.brand-x {
+    color: var(--color-red);
+}
+
+
+/* Acciones */
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logout-button,
+.install-button {
+    min-height: 38px;
+
+    padding: 9px 13px;
+
+    border: 1px solid #444444;
+    border-radius: var(--radius-small);
+
+    background: #111111;
+    color: var(--color-white);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.logout-button:hover,
+.logout-button:focus-visible {
+    border-color: var(--color-red);
+}
+
+.install-button {
+    border-color: var(--color-red);
+    background: var(--color-red);
+}
+
+.install-button:hover,
+.install-button:focus-visible {
+    border-color: #ffffff;
+    background: var(--color-red-dark);
+}
+
+
+/* =========================================================
+   CATÁLOGO DE EVENTOS
+========================================================= */
+
+.events-container {
+    width: 100%;
+    max-width: 1500px;
+
+    margin: 0 auto;
+
+    padding: 25px 18px 50px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    color: var(--color-white);
+    font-size: 22px;
+}
+
+.section-title span {
+    flex-shrink: 0;
+
+    color: #888888;
+    font-size: 12px;
+}
+
+
+/* Grid */
+
+.events-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(155px, 1fr));
+
+    gap: 15px;
+}
+
+
+/* Tarjetas */
+
+.event-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 180px;
+
+    padding: 15px;
+
+    border: 1px solid #222222;
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #111111,
+            #060606
+        );
+
+    color: var(--color-white);
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+}
+
+.event-card:hover {
+    border-color: var(--color-red);
+
+    box-shadow:
+        0 0 15px rgba(255, 0, 0, 0.2);
+
+    transform: translateY(-2px);
+}
+
+
+/* Iconos */
+
+.event-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 82px;
+    height: 82px;
+
+    margin-bottom: 13px;
+
+    overflow: hidden;
+
+    border: 1px solid #333333;
+    border-radius: 15px;
+
+    background: #0c0c0c;
+}
+
+.event-icon img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.event-icon-placeholder {
+    color: var(--color-red);
+
+    font-size: 32px;
+    font-weight: 900;
+}
+
+
+/* Nombre del evento */
+
+.event-name {
+    color: inherit;
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Tipo de transmisión */
+
+.event-type {
+    margin-top: 7px;
+
+    color: #777777;
+
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+
+/* Foco Android TV */
+
+.event-card:focus-visible,
+.event-card.focused {
+    z-index: 5;
+
+    border-color: var(--color-white);
+
+    background: var(--color-white);
+    color: var(--color-black);
+
+    box-shadow:
+        0 0 0 2px var(--color-red),
+        0 0 25px rgba(255, 0, 0, 0.45);
+
+    transform: scale(1.04);
+}
+
+.event-card:focus-visible .event-type,
+.event-card.focused .event-type {
+    color: #555555;
+}
+
+.event-card:focus-visible .event-icon-placeholder,
+.event-card.focused .event-icon-placeholder {
+    color: var(--color-red);
+}
+
+
+/* Estado sin eventos */
+
+.events-empty {
+    grid-column: 1 / -1;
+
+    padding: 40px 15px;
+
+    color: #999999;
+
+    text-align: center;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   REPRODUCTOR
+========================================================= */
+
+.player-screen {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-height: 100vh;
+
+    background: var(--color-black);
+}
+
+.player-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    min-height: 60px;
+
+    padding:
+        8px
+        max(15px, env(safe-area-inset-right))
+        8px
+        max(15px, env(safe-area-inset-left));
+
+    border-bottom: 1px solid #222222;
+
+    background: #050505;
+}
+
+.player-button {
+    flex-shrink: 0;
+
+    min-height: 40px;
+
+    padding: 10px 14px;
+
+    border: 1px solid #333333;
+    border-radius: var(--radius-small);
+
+    background: #111111;
+    color: var(--color-white);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.player-button:hover,
+.player-button:focus-visible {
+    border-color: var(--color-red);
+}
+
+.player-title {
+    max-width: 55%;
+
+    overflow: hidden;
+
+    color: var(--color-white);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* Área de video */
+
+.video-container {
+    position: relative;
+
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 220px;
+
+    overflow: hidden;
+
+    background: #000000;
+}
+
+.video-container video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    max-height: calc(100vh - 60px);
+
+    background: #000000;
+
+    object-fit: contain;
+}
+
+
+/* Carga */
+
+.player-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    color: var(--color-white);
+
+    font-size: 14px;
+
+    pointer-events: none;
+}
+
+.spinner {
+    width: 42px;
+    height: 42px;
+
+    border: 4px solid #333333;
+    border-top-color: var(--color-red);
+
+    border-radius: 50%;
+
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* Error del reproductor */
+
+.player-error {
+    padding: 18px 15px;
+
+    background: #080000;
+    color: #ff5555;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   MÓVILES
+========================================================= */
+
+@media (max-width: 600px) {
+    .login-box {
+        padding: 30px 22px;
+    }
+
+    .events-container {
+        padding: 20px 12px 40px;
+    }
+
+    .events-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .event-card {
+        min-height: 165px;
+        padding: 10px;
+    }
+
+    .event-icon {
+        width: 68px;
+        height: 68px;
+    }
+
+    .event-name {
+        font-size: 12px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .logout-button,
+    .install-button {
+        padding: 8px 9px;
+        font-size: 9px;
+    }
+
+    .player-header {
+        min-height: 54px;
+    }
+}
+
+
+/* =========================================================
+   TABLETS
+========================================================= */
+
+@media (min-width: 601px) and (max-width: 1000px) {
+    .events-grid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   ANDROID TV Y PANTALLAS GRANDES
+========================================================= */
+
+@media (min-width: 1001px) {
+    .events-grid {
+        grid-template-columns:
+            repeat(auto-fill, minmax(180px, 1fr));
+    }
+
+    .event-card {
+        min-height: 200px;
+    }
+}
+
+
+/* =========================================================
+   PANTALLA HORIZONTAL BAJA
+========================================================= */
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .login-screen {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .login-box {
+        padding: 22px;
+    }
+
+    .logo-container {
+        margin-bottom: 18px;
+    }
+
+    .logo-x {
+        width: 48px;
+        height: 48px;
+        font-size: 30px;
+    }
+
+    .video-container {
+        min-height: 0;
+    }
+}
+
+
+/* =========================================================
+   REDUCCIÓN DE MOVIMIENTO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
