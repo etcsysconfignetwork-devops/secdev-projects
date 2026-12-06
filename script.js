@@ -10,8 +10,8 @@
    CONFIGURACIÓN
 ========================================================= */
 
-const USERS_URL = "./users.json";
-const EVENTS_URL = "./events.json";
+const USERS_URL = "https://raw.githubusercontent.com/etcsysconfignetwork-devops/secdev-projects/main/users.json";
+const EVENTS_URL = "https://raw.githubusercontent.com/etcsysconfignetwork-devops/secdev-projects/main/events.json";
 
 const SESSION_KEY = "xsports_session";
 
